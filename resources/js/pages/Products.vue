@@ -8,6 +8,10 @@
           <option value="">All categories</option>
           <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
         </select>
+        <select v-model="materialFilter" class="form-input w-36" @change="page = 1; fetchProducts()">
+          <option value="">All materials</option>
+          <option v-for="m in materials" :key="m" :value="m">{{ m }}</option>
+        </select>
         <label class="flex items-center gap-1 text-sm text-gray-600 cursor-pointer">
           <input type="checkbox" v-model="lowStockOnly" @change="fetchProducts" class="rounded text-gold-600" />
           Low stock only
@@ -260,8 +264,10 @@ const categories     = ref([])
 const suppliers      = ref([])
 const search         = ref('')
 const categoryFilter = ref('')
+const materialFilter = ref('')
 const lowStockOnly   = ref(false)
 const dateFrom       = ref('')
+const materials = ['Gold', 'Silver', 'Platinum', 'White Gold', 'Rose Gold', 'Titanium', 'Gold Plated']
 const dateTo         = ref('')
 const page           = ref(1)
 const showModal      = ref(false)
@@ -316,7 +322,7 @@ const loading = ref(false)
 async function fetchProducts() {
   loading.value = true
   try {
-  const params = { page: page.value, search: search.value, category_id: categoryFilter.value }
+  const params = { page: page.value, search: search.value, category_id: categoryFilter.value, material: materialFilter.value }
   if (lowStockOnly.value) params.low_stock = 1
   if (dateFrom.value) params.from = dateFrom.value
   if (dateTo.value)   params.to   = dateTo.value

@@ -61,30 +61,30 @@
               <option v-for="m in materials" :key="m" :value="m">{{ m }}</option>
             </select>
           </div>
-          <div>
+          <div v-show="form.material !== 'Gold Plated'">
             <label class="form-label">Karat</label>
             <select v-model="form.karat" class="form-input" @change="tryAutoCalculate">
               <option value="">— Select —</option>
               <option v-for="c in karats" :key="c.id" :value="c.label">{{ c.label }}</option>
             </select>
           </div>
-          <div>
+          <div v-show="form.material !== 'Gold Plated'">
             <label class="form-label">Weight (g)</label>
             <input v-model="form.weight" type="number" step="0.001" min="0" class="form-input" @input="tryAutoCalculate" />
           </div>
-          <div>
+          <div v-show="form.material !== 'Gold Plated'">
             <label class="form-label">Gemstone</label>
             <input v-model="form.gemstone" class="form-input" placeholder="e.g. Diamond" />
           </div>
-          <div>
+          <div v-show="form.material !== 'Gold Plated'">
             <label class="form-label">Gemstone Weight (ct)</label>
             <input v-model="form.gemstone_weight" type="number" step="0.001" min="0" class="form-input" />
           </div>
-          <div>
+          <div v-show="form.material !== 'Gold Plated'">
             <label class="form-label">Gemstone Value (LKR)</label>
             <input v-model="form.gemstone_value" type="number" step="0.01" min="0" class="form-input" />
           </div>
-          <div>
+          <div v-show="form.material !== 'Gold Plated'">
             <label class="form-label">Gemstone Quality</label>
             <input v-model="form.gemstone_quality" class="form-input" placeholder="e.g. VS1, SI2" />
           </div>
@@ -92,7 +92,7 @@
             <label class="form-label">Color</label>
             <input v-model="form.color" class="form-input" />
           </div>
-          <div>
+          <div v-show="form.material !== 'Gold Plated'">
             <label class="form-label">Size</label>
             <input v-model="form.size" class="form-input" />
           </div>
@@ -110,7 +110,7 @@
             <label class="form-label">Making Charge (LKR / %)</label>
             <input v-model="form.making_charge" type="number" step="0.01" min="0" class="form-input" />
           </div>
-          <div>
+          <div v-show="form.material !== 'Gold Plated'">
             <label class="form-label">Wastage (%)</label>
             <input v-model="form.wastage_percent" type="number" step="0.01" min="0" max="100" class="form-input" placeholder="e.g. 2.5" />
           </div>
@@ -198,7 +198,7 @@ import SmartImageUploader from '@/components/SmartImageUploader.vue'
 const props = defineProps({ product: Object, categories: Array, suppliers: Array })
 const emit  = defineEmits(['close', 'saved'])
 
-const materials = ['Gold', 'Silver', 'Platinum', 'White Gold', 'Rose Gold', 'Titanium']
+const materials = ['Gold', 'Silver', 'Platinum', 'White Gold', 'Rose Gold', 'Titanium', 'Gold Plated']
 const karats    = ref([])  // loaded from carat master
 
 const form = reactive({

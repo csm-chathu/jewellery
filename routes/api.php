@@ -145,6 +145,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reports/item-history',       [ReportController::class, 'itemHistory']);
     Route::get('/reports/revenue-check',      [ReportController::class, 'revenueCheck']);
     Route::get('/reports/cashbook',           [ReportController::class, 'cashbook']);
+    Route::get('/reports/gold-plated',        [ReportController::class, 'goldPlatedReport']);
 
     // Audit log
     Route::get('/audit-logs', [AuditLogController::class, 'index']);

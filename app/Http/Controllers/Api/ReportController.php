@@ -827,6 +827,39 @@ class ReportController extends Controller
         ]);
     }
 
+    public function goldPlatedReport(Request $request)
+    {
+        $user = $request->user();
+
+        $products = Product::with('category:id,name')
+            ->when(!$user->isAdmin(), fn($q) => $q->where('branch_id', $user->branch_id))
+            ->where('material', 'Gold Plated')
+            ->where('stock_quantity', '>', 0)
+            ->get(['id', 'name', 'sku', 'category_id', 'color', 'size', 'stock_quantity', 'purchase_price']);
+
+        $rows = $products->map(fn($p) => [
+            'id'          => $p->id,
+            'sku'         => $p->sku,
+            'name'        => $p->name,
+            'category'    => $p->category?->name ?? '—',
+            'color'       => $p->color ?? '—',
+            'size'        => $p->size ?? '—',
+            'qty'         => (int) $p->stock_quantity,
+            'unit_price'  => (float) $p->purchase_price,
+            'total_cost'  => round($p->purchase_price * $p->stock_quantity, 2),
+        ])->sortBy('name')->values();
+
+        return response()->json([
+            'rows'   => $rows,
+            'totals' => [
+                'items'      => $rows->count(),
+                'pieces'     => $rows->sum('qty'),
+                'total_cost' => round($rows->sum('total_cost'), 2),
+            ],
+            'date' => today()->toDateString(),
+        ]);
+    }
+
     /** Item History Report: complete lifecycle for a product since creation */
     public function itemHistory(Request $request)
     {

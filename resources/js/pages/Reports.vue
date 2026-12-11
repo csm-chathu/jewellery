@@ -540,6 +540,54 @@
         </div>
       </template>
 
+      <!-- ══════════ GOLD PLATED STOCK ══════════ -->
+      <template v-else-if="active === 'gold-plated'">
+        <div class="grid grid-cols-3 gap-3">
+          <StatTile label="Unique Items"   :value="data.totals.items"      plain />
+          <StatTile label="Total Pieces"   :value="data.totals.pieces"     plain />
+          <StatTile label="Total Cost"     :value="lkr(data.totals.total_cost)" color="gold" />
+        </div>
+        <div class="card p-0 overflow-hidden overflow-x-auto" id="report-table">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-800 text-white">
+              <tr>
+                <th class="table-th text-left">SKU</th>
+                <th class="table-th text-left">Name</th>
+                <th class="table-th text-left">Category</th>
+                <th class="table-th text-left">Color</th>
+                <th class="table-th text-left">Size</th>
+                <th class="table-th text-right">Qty</th>
+                <th class="table-th text-right">Unit Price (LKR)</th>
+                <th class="table-th text-right">Total Cost (LKR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in data.rows" :key="row.id" class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="table-td font-mono text-xs text-gray-500">{{ row.sku ?? '—' }}</td>
+                <td class="table-td font-medium">{{ row.name }}</td>
+                <td class="table-td text-gray-600">{{ row.category }}</td>
+                <td class="table-td text-gray-600">{{ row.color }}</td>
+                <td class="table-td text-gray-600">{{ row.size }}</td>
+                <td class="table-td text-right">{{ row.qty }}</td>
+                <td class="table-td text-right">{{ lkr(row.unit_price) }}</td>
+                <td class="table-td text-right font-semibold text-gold-700">{{ lkr(row.total_cost) }}</td>
+              </tr>
+              <tr v-if="!data.rows.length">
+                <td colspan="8" class="table-td text-center text-gray-400 py-8">No Gold Plated products in stock.</td>
+              </tr>
+            </tbody>
+            <tfoot class="bg-gray-800 text-white font-bold">
+              <tr>
+                <td colspan="5" class="table-td">Total</td>
+                <td class="table-td text-right">{{ data.totals.pieces }}</td>
+                <td class="table-td"></td>
+                <td class="table-td text-right">Rs. {{ lkr(data.totals.total_cost) }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </template>
+
       <!-- ══════════ TAX SETTINGS ══════════ -->
       <template v-else-if="active === 'tax'">
         <div class="flex justify-end">
@@ -726,6 +774,7 @@ const reportList = [
   { key: 'category-stock', label: 'Category Stock Value', icon: '🏷️', hasDateFilter: false, endpoint: '/api/reports/category-stock' },
   { key: 'revenue',        label: 'Revenue Check',       icon: '💰', hasDateFilter: true,  endpoint: '/api/reports/revenue-check' },
   { key: 'cashbook',        label: 'Cash Book',           icon: '💵', hasDateFilter: true,  endpoint: '/api/reports/cashbook' },
+  { key: 'gold-plated',    label: 'Gold Plated Stock',   icon: '✨', hasDateFilter: false, endpoint: '/api/reports/gold-plated' },
   { key: 'tax',            label: 'Tax Settings',        icon: '🧾', hasDateFilter: false, endpoint: null },
 ]
 

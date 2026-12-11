@@ -21,6 +21,7 @@ class ProductController extends Controller
                     ->orWhere('barcode', 'like', "%$s%");
             }))
             ->when(request('category_id'), fn($q, $c) => $q->where('category_id', $c))
+            ->when(request('material'), fn($q, $m) => $q->where('material', $m))
             ->when(request('low_stock'), fn($q) => $q->whereColumn('stock_quantity', '<=', 'min_stock_level'))
             ->when(request('from'), fn($q, $v) => $q->whereDate('created_at', '>=', $v))
             ->when(request('to'),   fn($q, $v) => $q->whereDate('created_at', '<=', $v))
