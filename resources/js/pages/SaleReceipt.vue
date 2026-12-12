@@ -129,7 +129,7 @@
             </div>
             <div v-for="item in sale.items" :key="item.id" style="margin-bottom:5px;">
               <div style="display:flex; align-items:baseline;">
-                <span style="flex:1; font-weight:bold; word-break:break-word; padding-right:4px;">{{ item.product?.name ?? 'Unknown' }}</span>
+                <span style="flex:1; font-weight:bold; word-break:break-word; padding-right:4px;">{{ item.product?.name ?? 'Unknown' }}<template v-if="item.product?.material === 'Gold Plated'"> (Gold Plated)</template></span>
                 <span style="width:28px; text-align:center;">{{ item.quantity }}</span>
                 <span style="width:54px; text-align:right;">{{ lkr(isAuditor ? item.unit_price : (item.display_price ?? item.unit_price)) }}</span>
                 <span style="width:58px; text-align:right; font-weight:bold;">{{ lkr(isAuditor ? item.unit_price * item.quantity : item.total) }}</span>
@@ -138,6 +138,9 @@
                 <span v-if="item.product?.sku">SKU:{{ item.product.sku }}  </span>
                 <span v-if="item.product?.karat">{{ item.product.karat }}</span>
                 <span v-if="item.product?.weight"> {{ item.product.weight }}g</span>
+              </div>
+              <div v-if="item.product?.material === 'Gold Plated'" style="font-size:9px; font-weight:bold; padding-left:2px;">
+                {{ warrantyText(sale) }}
               </div>
               <div v-if="item.making_charge || item.wastage_amount || item.gemstone_value"
                 style="font-size:9px; color:#555; padding-left:2px;">
@@ -272,7 +275,7 @@
             <tbody>
               <tr v-for="item in sale.items" :key="item.id">
                 <td>
-                  <div style="font-weight:600;">{{ item.product?.name ?? 'Unknown' }}</div>
+                  <div style="font-weight:600;">{{ item.product?.name ?? 'Unknown' }}<template v-if="item.product?.material === 'Gold Plated'"> (Gold Plated)</template></div>
                   <div style="font-size:10px; color:#666;">
                     <span v-if="item.product?.sku">SKU: {{ item.product.sku }}</span>
                     <span v-if="item.product?.karat">  Â·  {{ item.product.karat }}</span>
@@ -283,6 +286,9 @@
                     <span v-if="item.gemstone_value">Gem: LKR {{ lkr(item.gemstone_value) }}  </span>
                     <span v-if="item.making_charge">Making: LKR {{ lkr(item.making_charge) }}  </span>
                     <span v-if="item.wastage_amount">Wastage: LKR {{ lkr(item.wastage_amount) }}</span>
+                  </div>
+                  <div v-if="item.product?.material === 'Gold Plated'" style="font-size:10px; font-weight:700; margin-top:2px;">
+                    {{ warrantyText(sale) }}
                   </div>
                 </td>
                 <td style="text-align:center;">{{ item.quantity }}</td>
@@ -445,6 +451,7 @@ import { useRoute } from 'vue-router'
 import axios from 'axios'
 import { ArrowLeftIcon, PrinterIcon, ArrowPathIcon, DocumentTextIcon, CheckCircleIcon } from '@heroicons/vue/24/outline'
 import { fmtDate } from '../utils/date.js'
+import { warrantyText } from '../utils/warranty.js'
 import QRCode from 'qrcode'
 import { useAuthStore } from '../stores/auth.js'
 

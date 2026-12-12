@@ -94,7 +94,13 @@
                         <span v-else class="text-gray-300 text-lg">💎</span>
                       </div>
                       <div class="min-w-0 flex-1">
-                        <p class="text-sm font-medium text-gray-800 truncate">{{ p.name }}</p>
+                        <p class="flex items-center gap-2 text-sm font-medium text-gray-800">
+                          <span class="truncate">{{ p.name }}</span>
+                          <span v-if="p.material === 'Gold Plated'"
+                            class="shrink-0 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                            Gold Plated
+                          </span>
+                        </p>
                         <p class="text-[11px] text-gray-500 truncate">
                           SKU: {{ p.sku }}<span v-if="p.barcode"> · Barcode: {{ p.barcode }}</span>
                         </p>
@@ -109,6 +115,10 @@
                     </div>
                   </div>
                 </div>
+                <span v-if="item.product_ref?.material === 'Gold Plated'"
+                  class="shrink-0 mt-2 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
+                  Gold Plated
+                </span>
                 <button @click="removeItem(i)"
                   class="w-7 h-7 flex items-center justify-center rounded-full text-red-400 hover:bg-red-50 hover:text-red-600 transition-colors shrink-0 mt-1">
                   <XMarkIcon class="w-4 h-4" />
@@ -133,7 +143,7 @@
                 </div>
 
                 <!-- Value breakdown (gold items) -->
-                <div v-if="item.product_ref" class="bg-amber-50/60 border border-amber-100 rounded-lg p-3 space-y-2">
+                <div v-if="item.product_ref && item.product_ref.material !== 'Gold Plated'" class="bg-amber-50/60 border border-amber-100 rounded-lg p-3 space-y-2">
                   <div class="flex items-center gap-2">
                     <img
                       v-if="item.product_ref.image"
@@ -361,16 +371,20 @@
           </div>
 
           <!-- Tax -->
-          <div class="border-t pt-3">
-            <div class="flex items-center justify-between mb-2">
-              <label class="form-label mb-0 flex items-center gap-1.5">
+          <details class="group border-t pt-3">
+            <summary class="flex items-center justify-between cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+              <span class="form-label mb-0 flex items-center gap-1.5">
                 <CalculatorIcon class="w-3.5 h-3.5 text-gray-400" /> Tax
-              </label>
-              <select v-model="selectedTaxId" class="form-input text-xs py-1 w-32" @change="applyTax">
-                <option value="">No Tax</option>
-                <option v-for="t in taxes" :key="t.id" :value="t.id">{{ t.name }} ({{ t.rate }}%)</option>
-              </select>
-            </div>
+              </span>
+              <span class="flex items-center gap-2 text-xs text-gray-500">
+                {{ form.tax_rate > 0 ? `${form.tax_rate}% · LKR ${lkr(form.tax)}` : 'No Tax' }}
+                <ChevronDownIcon class="w-4 h-4 transition-transform group-open:rotate-180" />
+              </span>
+            </summary>
+            <select v-model="selectedTaxId" class="form-input text-xs py-1 w-full mt-2 mb-2" @change="applyTax">
+              <option value="">No Tax</option>
+              <option v-for="t in taxes" :key="t.id" :value="t.id">{{ t.name }} ({{ t.rate }}%)</option>
+            </select>
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="text-xs text-gray-400">Rate (%)</label>
@@ -381,7 +395,7 @@
                 <input v-model.number="form.tax" type="number" class="form-input mt-1 bg-gray-50 text-gray-500" readonly />
               </div>
             </div>
-          </div>
+          </details>
         </div>
 
         <!-- Order total card (dark) -->
@@ -478,7 +492,7 @@ import {
   ArrowLeftIcon, PlusIcon, XMarkIcon, SparklesIcon,
   ShoppingCartIcon, UserIcon, UserPlusIcon, CreditCardIcon, CalculatorIcon,
   ReceiptPercentIcon, CheckCircleIcon, ArrowPathIcon,
-  ExclamationTriangleIcon, ChatBubbleLeftIcon, QrCodeIcon,
+  ExclamationTriangleIcon, ChatBubbleLeftIcon, QrCodeIcon, ChevronDownIcon,
 } from '@heroicons/vue/24/outline'
 
 const router        = useRouter()
@@ -678,6 +692,13 @@ function fillProduct(item) {
   item.wastage_amount     = 0
   item.wastage_auto       = 0
 
+  // Gold plated sells at the fixed price printed on its label
+  if (p.material === 'Gold Plated') {
+    item.unit_price = Number(p.purchase_price) || 0
+    recalcItem(item)
+    return
+  }
+
   if (p.weight && p.karat) {
     const rate = rateForKarat(p.karat)
 if (rate) {
@@ -710,7 +731,7 @@ if (rate) {
 }
 
 function recalcItem(item) {
-  if (item.product_ref?.karat) {
+  if (item.product_ref?.karat && item.product_ref.material !== 'Gold Plated') {
     // Always sum breakdown fields; when all are 0 this equals gold_value
     item.unit_price = Math.round(
       ((item.gold_value || 0) + (item.gemstone_value || 0) + (item.making_charge || 0) + (item.wastage_amount || 0)) * 100

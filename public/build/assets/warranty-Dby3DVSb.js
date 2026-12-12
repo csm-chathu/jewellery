@@ -1,0 +1,1 @@
+import{f as r}from"./date-F-DrvMmy.js";const o=6;function c(e){const n=`${o} Month Warranty`;if(e.sale_type==="booking"&&!e.delivered_at)return`${n} from collection`;const t=new Date(e.delivered_at||e.sold_at),a=t.getDate();return t.setMonth(t.getMonth()+o),t.getDate()!==a&&t.setDate(0),`${n} (until ${r(t)})`}export{c as w};

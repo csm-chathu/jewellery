@@ -25,7 +25,7 @@ class SaleController extends Controller
     public function index()
     {
         $user = request()->user();
-        $sales = Sale::with(['customer:id,name,phone', 'user:id,name', 'journalEntry:id,entry_number', 'items.product:id,name,weight,category_id', 'items.product.category:id,name'])
+        $sales = Sale::with(['customer:id,name,phone', 'user:id,name', 'journalEntry:id,entry_number', 'items.product:id,name,weight,category_id,material', 'items.product.category:id,name'])
             ->when(!$user->isAdmin() && $user->role !== 'auditor', fn($q) => $q->where('branch_id', $user->branch_id))
             ->when(request('search'), fn($q, $s) => $q->where(function ($inner) use ($s) {
                 $inner->where('invoice_number', 'like', "%$s%")
@@ -400,7 +400,7 @@ class SaleController extends Controller
     /** Public receipt view — no auth required, keyed by view_token */
     public function publicView(string $token)
     {
-        $sale = Sale::with(['items.product:id,name,sku,karat,weight', 'customer:id,name,phone,email'])
+        $sale = Sale::with(['items.product:id,name,sku,karat,weight,material', 'customer:id,name,phone,email'])
             ->where('view_token', $token)
             ->firstOrFail();
 

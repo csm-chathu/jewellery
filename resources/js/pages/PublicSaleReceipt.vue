@@ -66,8 +66,9 @@
             <div v-for="item in sale.items" :key="item.id"
               class="flex items-start justify-between gap-3 pb-3 border-b border-gray-100 last:border-b-0 last:pb-0">
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-medium text-gray-800">{{ item.product?.name ?? item.description ?? 'Item' }}</p>
+                <p class="text-sm font-medium text-gray-800">{{ item.product?.name ?? item.description ?? 'Item' }}<template v-if="item.product?.material === 'Gold Plated'"> (Gold Plated)</template></p>
                 <p v-if="item.product?.sku" class="text-xs text-gray-400">SKU: {{ item.product.sku }}</p>
+                <p v-if="item.product?.material === 'Gold Plated'" class="text-xs font-semibold text-amber-700">{{ warrantyText(sale) }}</p>
                 <p class="text-xs text-gray-500 mt-0.5">
                   {{ item.quantity }} × LKR {{ lkr(item.unit_price) }}
                   <span v-if="Number(item.discount) > 0"> − LKR {{ lkr(item.discount) }}</span>
@@ -146,6 +147,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from 'axios'
 import { fmtDate } from '../utils/date.js'
+import { warrantyText } from '../utils/warranty.js'
 
 const route  = useRoute()
 const sale   = ref(null)

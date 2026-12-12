@@ -399,9 +399,11 @@ function buildLabelHtml(product) {
   const barcodeSvg   = createBarcodeSvg(barcodeValue)
   const safeName     = (product.name ?? '').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const safeBarcode  = barcodeValue.replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  const safeWeight   = product.weight != null ? parseFloat(product.weight).toFixed(2) + 'g' : ''
+  const safeWeight   = product.material === 'Gold Plated'
+    ? 'Rs. ' + Number(product.purchase_price).toLocaleString()
+    : product.weight != null ? parseFloat(product.weight).toFixed(2) + 'g' : ''
   return `
-  <div class="label">
+  <div class="label${product.material === 'Gold Plated' ? ' plated' : ''}">
     <div class="header">
       <div class="name">${safeName}</div>
       ${safeWeight ? `<div class="weight">${safeWeight}</div>` : ''}
@@ -452,6 +454,8 @@ function buildPrintHtml(labelsList) {
       font-size: 6pt; font-weight: 600; white-space: nowrap; flex-shrink: 0;
       color: #333;
     }
+    .plated .name { font-size: 5.5pt; }
+    .plated .weight { font-size: 7.5pt; font-weight: 700; color: #000; }
     svg { width: 100%; height: 9.5mm; display: block; flex-shrink: 0; }
     .sku {
       font-size: 8pt; font-weight: 700; letter-spacing: 1px;

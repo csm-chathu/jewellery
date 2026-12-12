@@ -160,6 +160,10 @@
                   <div class="space-y-1">
                     <div v-for="item in s.items" :key="item.id" class="text-xs">
                       <span class="font-medium text-gray-800">{{ item.product?.name }}</span>
+                      <span v-if="item.product?.material === 'Gold Plated'"
+                        class="ml-1 whitespace-nowrap rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                        Gold Plated
+                      </span>
                       <span v-if="item.product?.category?.name" class="ml-1 text-gray-400">({{ item.product.category.name }})</span>
                       <span v-if="item.product?.weight" class="ml-1 text-amber-600 font-medium">{{ item.product.weight }}g</span>
                       <span v-if="item.quantity > 1" class="ml-1 text-gray-400">×{{ item.quantity }}</span>
