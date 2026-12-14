@@ -115,8 +115,8 @@
             <input v-model="form.wastage_percent" type="number" step="0.01" min="0" max="100" class="form-input" placeholder="e.g. 2.5" />
           </div>
           <div>
-            <label class="form-label">Purchase Price (LKR) *</label>
-            <input v-model="form.purchase_price" type="number" step="0.01" min="0" required class="form-input" />
+            <label class="form-label">Purchase Price (LKR) {{ form.material === 'Gold Plated' ? '(optional)' : '*' }}</label>
+            <input v-model="form.purchase_price" type="number" step="0.01" min="0" :required="form.material !== 'Gold Plated'" class="form-input" />
           </div>
           <div v-if="form.material === 'Gold Plated'">
             <label class="form-label">Selling Price (LKR) *</label>

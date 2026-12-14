@@ -42,7 +42,7 @@ class ProductController extends Controller
             'size'           => 'nullable|string|max:50',
             'color'          => 'nullable|string|max:50',
             'gemstone'       => 'nullable|string|max:100',
-            'purchase_price' => 'required|numeric|min:0',
+            'purchase_price' => 'required_unless:material,Gold Plated|nullable|numeric|min:0',
             'selling_price'  => 'required_if:material,Gold Plated|nullable|numeric|min:0',
             'stock_quantity' => 'required|integer|min:0',
             'min_stock_level'=> 'required|integer|min:0',
@@ -53,6 +53,8 @@ class ProductController extends Controller
             'image_url'      => 'nullable|url|max:1000',
             'image_public_id'=> 'nullable|string|max:255',
         ]);
+
+        $data['purchase_price'] = $data['purchase_price'] ?? 0;
 
         $last = \App\Models\Product::withTrashed()->max('id') ?? 0;
         $data['sku'] = str_pad($last + 1, 6, '0', STR_PAD_LEFT);
@@ -88,7 +90,7 @@ class ProductController extends Controller
             'size'           => 'nullable|string|max:50',
             'color'          => 'nullable|string|max:50',
             'gemstone'       => 'nullable|string|max:100',
-            'purchase_price' => 'required|numeric|min:0',
+            'purchase_price' => 'required_unless:material,Gold Plated|nullable|numeric|min:0',
             'selling_price'  => 'required_if:material,Gold Plated|nullable|numeric|min:0',
             'stock_quantity' => 'required|integer|min:0',
             'min_stock_level'=> 'required|integer|min:0',
@@ -99,6 +101,8 @@ class ProductController extends Controller
             'image_url'      => 'nullable|url|max:1000',
             'image_public_id'=> 'nullable|string|max:255',
         ]);
+
+        $data['purchase_price'] = $data['purchase_price'] ?? 0;
 
         if ($request->hasFile('image')) {
             if ($product->image && !$this->isExternalUrl($product->image)) {
