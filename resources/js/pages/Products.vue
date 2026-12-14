@@ -400,7 +400,7 @@ function buildLabelHtml(product) {
   const safeName     = (product.name ?? '').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const safeBarcode  = barcodeValue.replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const safeWeight   = product.material === 'Gold Plated'
-    ? 'Rs. ' + Number(product.purchase_price).toLocaleString()
+    ? (product.selling_price ? 'Rs. ' + Number(product.selling_price).toLocaleString() : '')
     : product.weight != null ? parseFloat(product.weight).toFixed(2) + 'g' : ''
   return `
   <div class="label${product.material === 'Gold Plated' ? ' plated' : ''}">

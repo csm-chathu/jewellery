@@ -835,9 +835,11 @@ class ReportController extends Controller
             ->when(!$user->isAdmin(), fn($q) => $q->where('branch_id', $user->branch_id))
             ->where('material', 'Gold Plated')
             ->where('stock_quantity', '>', 0)
-            ->get(['id', 'name', 'sku', 'category_id', 'color', 'size', 'stock_quantity', 'purchase_price']);
+            ->get(['id', 'name', 'sku', 'category_id', 'color', 'size', 'stock_quantity', 'purchase_price', 'selling_price']);
 
         $rows = $products->map(fn($p) => [
+            'selling_price' => (float) $p->selling_price,
+            'total_selling' => round($p->selling_price * $p->stock_quantity, 2),
             'id'          => $p->id,
             'sku'         => $p->sku,
             'name'        => $p->name,
@@ -855,6 +857,7 @@ class ReportController extends Controller
                 'items'      => $rows->count(),
                 'pieces'     => $rows->sum('qty'),
                 'total_cost' => round($rows->sum('total_cost'), 2),
+                'total_selling' => round($rows->sum('total_selling'), 2),
             ],
             'date' => today()->toDateString(),
         ]);

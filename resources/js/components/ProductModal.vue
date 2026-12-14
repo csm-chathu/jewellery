@@ -118,6 +118,10 @@
             <label class="form-label">Purchase Price (LKR) *</label>
             <input v-model="form.purchase_price" type="number" step="0.01" min="0" required class="form-input" />
           </div>
+          <div v-if="form.material === 'Gold Plated'">
+            <label class="form-label">Selling Price (LKR) *</label>
+            <input v-model="form.selling_price" type="number" step="0.01" min="0" required class="form-input" />
+          </div>
           <div>
             <label class="form-label">Stock Quantity *</label>
             <input v-model="form.stock_quantity" type="number" min="0" required class="form-input" />
@@ -205,7 +209,7 @@ const form = reactive({
   name: '', description: '', category_id: '', supplier_id: '',
   material: '', weight: '', karat: '', making_charge_type: 'per_gram', making_charge: 0, wastage_percent: 0,
   size: '', color: '', gemstone: '', gemstone_weight: '', gemstone_value: 0, gemstone_quality: '',
-  purchase_price: '', stock_quantity: 0, min_stock_level: 5,
+  purchase_price: '', selling_price: '', stock_quantity: 0, min_stock_level: 5,
   is_active: true, barcode: '',
 })
 

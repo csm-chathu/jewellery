@@ -542,10 +542,11 @@
 
       <!-- ══════════ GOLD PLATED STOCK ══════════ -->
       <template v-else-if="active === 'gold-plated'">
-        <div class="grid grid-cols-3 gap-3">
-          <StatTile label="Unique Items"   :value="data.totals.items"      plain />
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <StatTile label="Unique Items"  :value="data.totals.items"      plain />
           <StatTile label="Total Pieces"   :value="data.totals.pieces"     plain />
           <StatTile label="Total Cost"     :value="lkr(data.totals.total_cost)" color="gold" />
+          <StatTile label="Total Selling"  :value="lkr(data.totals.total_selling)" color="green" />
         </div>
         <div class="card p-0 overflow-hidden overflow-x-auto" id="report-table">
           <table class="w-full text-sm">
@@ -557,8 +558,10 @@
                 <th class="table-th text-left">Color</th>
                 <th class="table-th text-left">Size</th>
                 <th class="table-th text-right">Qty</th>
-                <th class="table-th text-right">Unit Price (LKR)</th>
+                <th class="table-th text-right">Cost Price (LKR)</th>
                 <th class="table-th text-right">Total Cost (LKR)</th>
+                <th class="table-th text-right">Selling Price (LKR)</th>
+                <th class="table-th text-right">Total Selling (LKR)</th>
               </tr>
             </thead>
             <tbody>
@@ -571,9 +574,11 @@
                 <td class="table-td text-right">{{ row.qty }}</td>
                 <td class="table-td text-right">{{ lkr(row.unit_price) }}</td>
                 <td class="table-td text-right font-semibold text-gold-700">{{ lkr(row.total_cost) }}</td>
+                <td class="table-td text-right">{{ lkr(row.selling_price) }}</td>
+                <td class="table-td text-right font-semibold text-green-700">{{ lkr(row.total_selling) }}</td>
               </tr>
               <tr v-if="!data.rows.length">
-                <td colspan="8" class="table-td text-center text-gray-400 py-8">No Gold Plated products in stock.</td>
+                <td colspan="10" class="table-td text-center text-gray-400 py-8">No Gold Plated products in stock.</td>
               </tr>
             </tbody>
             <tfoot class="bg-gray-800 text-white font-bold">
@@ -582,6 +587,8 @@
                 <td class="table-td text-right">{{ data.totals.pieces }}</td>
                 <td class="table-td"></td>
                 <td class="table-td text-right">Rs. {{ lkr(data.totals.total_cost) }}</td>
+                <td class="table-td"></td>
+                <td class="table-td text-right">Rs. {{ lkr(data.totals.total_selling) }}</td>
               </tr>
             </tfoot>
           </table>

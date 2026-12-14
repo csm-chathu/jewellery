@@ -694,7 +694,7 @@ function fillProduct(item) {
 
   // Gold plated sells at the fixed price printed on its label
   if (p.material === 'Gold Plated') {
-    item.unit_price = Number(p.purchase_price) || 0
+    item.unit_price = Number(p.selling_price) || 0
     recalcItem(item)
     return
   }
